@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "release-review"
+version = "0.1.0"
+description = "Turn local scan results into a pre-release review."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+release-review = "release_review.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
