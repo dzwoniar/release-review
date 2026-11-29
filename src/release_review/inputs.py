@@ -116,6 +116,11 @@ def read_scan(path: Path) -> Scan:
         ):
             alert_id = f"R{run_number}-{result_number}"
             result = object_at(raw_result, alert_id)
+            kind = result.get("kind", "fail")
+            if kind in ("pass", "open", "notApplicable"):
+                continue
+            if kind not in ("fail", "review", "informational"):
+                raise InputError(f"{alert_id}.kind is unsupported")
             rule = label_at(result.get("ruleId", "Unspecified"), f"{alert_id}.ruleId")
             level = result.get("level", "Unspecified")
             if level not in ("none", "note", "warning", "error", "Unspecified"):

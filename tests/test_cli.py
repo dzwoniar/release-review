@@ -103,6 +103,19 @@ class CliTest(unittest.TestCase):
         self.assertNotIn("../private", result.stdout)
         self.assertNotIn("scanner-message-placeholder", result.stdout)
 
+    def test_non_alert_records_do_not_change_alert_ids(self):
+        data = json.loads((EXAMPLES / "portal.sarif").read_text("utf-8"))
+        results = data["runs"][0]["results"]
+        results[0]["kind"] = "pass"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "mixed.sarif"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            result = self.run_cli(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("2 alert(s)", result.stdout)
+        self.assertNotIn("R1-1", result.stdout)
+        self.assertIn("R1-2", result.stdout)
+
     def test_existing_output_is_preserved(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "report with spaces.md"

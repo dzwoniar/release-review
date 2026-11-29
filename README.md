@@ -36,7 +36,8 @@ to write a new UTF-8 file.
   fresh review file. An alert can have at most one decision.
 - Review statuses are `block`, `schedule` and `needs_evidence`.
   Reasons and next steps are single lines of up to 500 characters.
-- The report includes all imported result entries. It omits raw scanner messages,
+- The report includes failure, review and informational results. It omits pass,
+  open and not-applicable records, raw scanner messages,
   snippets, and secondary locations. Review paths and notes before sharing a report.
 - Exit status is 0 on success, 2 on invalid input or arguments and 1 on output
   errors. Output files are created exclusively to protect existing reports.
