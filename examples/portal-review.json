@@ -1,0 +1,23 @@
+{
+  "input_sha256": "c54861ffe96d01ae268c055f1a7b69485396155d8d4d70719284596aa8f79811",
+  "decisions": [
+    {
+      "id": "R1-1",
+      "status": "block",
+      "reason": "The supplied policy grants broader access than the agreed document ownership rules.",
+      "next_step": "Narrow the policy and have the application owner review the updated rules."
+    },
+    {
+      "id": "R1-2",
+      "status": "schedule",
+      "reason": "The affected upload route is outside the current rollout.",
+      "next_step": "Assign a developer to review validation before enabling the route."
+    },
+    {
+      "id": "R1-3",
+      "status": "needs_evidence",
+      "reason": "The scan does not include limits applied by the deployment platform.",
+      "next_step": "Ask the deployment owner for the current limits before deciding."
+    }
+  ]
+}
